@@ -1,0 +1,16 @@
+pandas
+openpyxl
+SQLAlchemy
+langchain
+langchain-core
+langchain-google-genai
+python-dotenv
+flask
+beautifulsoup4
+requests
+fastapi
+uvicorn[standard]
+python-multipart
+starlette
+tenacity
+gunicorn

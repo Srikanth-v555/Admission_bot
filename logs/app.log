@@ -1,0 +1,230 @@
+{"ts": "2026-05-25T09:19:31.632014+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API starting up"}
+{"ts": "2026-05-25T09:19:31.632014+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API starting up"}
+{"ts": "2026-05-25T09:19:31.632014+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API starting up"}
+{"ts": "2026-05-25T09:19:31.632014+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API starting up"}
+{"ts": "2026-05-25T09:19:42.895561+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: e98394eb"}
+{"ts": "2026-05-25T09:19:48.292947+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=e98394eb duration=5321ms sql=True"}
+{"ts": "2026-05-25T09:19:52.720347+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 516c8e71"}
+{"ts": "2026-05-25T09:19:57.012399+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=4236ms sql=False"}
+{"ts": "2026-05-25T09:20:08.728214+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 516c8e71"}
+{"ts": "2026-05-25T09:20:21.407895+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=12679ms sql=True"}
+{"ts": "2026-05-25T09:21:24.694615+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=12436ms sql=True"}
+{"ts": "2026-05-25T09:25:15.706732+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=7797ms sql=False"}
+{"ts": "2026-05-25T09:25:30.961808+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=10380ms sql=True"}
+{"ts": "2026-05-25T09:26:47.349618+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: fe1bdf13"}
+{"ts": "2026-05-25T09:26:52.017158+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=fe1bdf13 duration=4581ms sql=False"}
+{"ts": "2026-05-25T09:27:04.599362+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=10472ms sql=True"}
+{"ts": "2026-05-25T09:28:50.150792+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=4553ms sql=True"}
+{"ts": "2026-05-25T09:29:19.301306+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=5437ms sql=False"}
+{"ts": "2026-05-25T09:30:44.471712+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: fe1bdf13"}
+{"ts": "2026-05-25T09:30:47.558847+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=fe1bdf13 duration=3086ms sql=True"}
+{"ts": "2026-05-25T09:30:50.919031+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: ea24f60d"}
+{"ts": "2026-05-25T09:30:54.272246+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=ea24f60d duration=3352ms sql=True"}
+{"ts": "2026-05-25T09:30:57.148690+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=5219ms sql=False"}
+{"ts": "2026-05-25T09:31:24.582143+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=fe1bdf13 duration=3733ms sql=True"}
+{"ts": "2026-05-25T09:31:48.490683+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=ea24f60d duration=4588ms sql=True"}
+{"ts": "2026-05-25T09:32:43.491017+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: fe1bdf13"}
+{"ts": "2026-05-25T09:32:49.150212+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=fe1bdf13 duration=5573ms sql=False"}
+{"ts": "2026-05-25T09:33:33.014910+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=fe1bdf13 duration=4163ms sql=True"}
+{"ts": "2026-05-25T09:33:41.412502+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: ea24f60d"}
+{"ts": "2026-05-25T09:33:45.941579+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=ea24f60d duration=4528ms sql=True"}
+{"ts": "2026-05-25T09:33:50.166094+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=6669ms sql=True"}
+{"ts": "2026-05-25T09:34:23.437635+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=fe1bdf13 duration=4214ms sql=True"}
+{"ts": "2026-05-25T09:34:26.157237+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 516c8e71"}
+{"ts": "2026-05-25T09:34:38.259044+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: ea24f60d"}
+{"ts": "2026-05-25T09:34:38.566935+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=12409ms sql=True"}
+{"ts": "2026-05-25T09:34:42.344242+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=ea24f60d duration=4085ms sql=True"}
+{"ts": "2026-05-25T09:35:06.419405+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=fe1bdf13 duration=2945ms sql=True"}
+{"ts": "2026-05-25T09:37:20.062045+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: fe1bdf13"}
+{"ts": "2026-05-25T09:37:47.091945+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=fe1bdf13 duration=27029ms sql=True"}
+{"ts": "2026-05-25T09:38:33.823189+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=4436ms sql=False"}
+{"ts": "2026-05-25T09:38:46.420906+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=5296ms sql=False"}
+{"ts": "2026-05-25T09:38:59.894360+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=5079ms sql=False"}
+{"ts": "2026-05-25T09:39:21.675467+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=5116ms sql=False"}
+{"ts": "2026-05-25T09:40:47.916773+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=fe1bdf13 duration=6176ms sql=True"}
+{"ts": "2026-05-25T09:40:58.857939+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 516c8e71"}
+{"ts": "2026-05-25T09:41:02.501298+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=3641ms sql=True"}
+{"ts": "2026-05-25T09:41:12.526987+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=3998ms sql=True"}
+{"ts": "2026-05-25T09:41:43.383113+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=fe1bdf13 duration=13345ms sql=True"}
+{"ts": "2026-05-25T09:47:19.759601+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=fe1bdf13 duration=4472ms sql=True"}
+{"ts": "2026-05-25T09:48:04.144966+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=fe1bdf13 duration=7965ms sql=True"}
+{"ts": "2026-05-25T09:49:54.050894+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=fe1bdf13 duration=4296ms sql=True"}
+{"ts": "2026-05-25T09:50:06.784926+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=ea24f60d duration=6569ms sql=True"}
+{"ts": "2026-05-25T09:54:33.345173+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=fe1bdf13 duration=5683ms sql=True"}
+{"ts": "2026-05-25T09:54:38.872599+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=ea24f60d duration=4582ms sql=True"}
+{"ts": "2026-05-25T09:55:10.389593+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=fe1bdf13 duration=4035ms sql=True"}
+{"ts": "2026-05-25T09:55:12.569039+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: ea24f60d"}
+{"ts": "2026-05-25T09:55:16.739626+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=ea24f60d duration=4170ms sql=True"}
+{"ts": "2026-05-25T09:55:31.801776+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=fe1bdf13 duration=2690ms sql=True"}
+{"ts": "2026-05-25T10:05:53.751799+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API shut down"}
+{"ts": "2026-05-25T10:05:53.751799+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API shut down"}
+{"ts": "2026-05-25T10:05:53.751799+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API shut down"}
+{"ts": "2026-05-25T10:06:07.339864+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API starting up"}
+{"ts": "2026-05-25T10:06:07.339864+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API starting up"}
+{"ts": "2026-05-25T10:06:12.366988+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API shut down"}
+{"ts": "2026-05-25T10:06:12.367994+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API shut down"}
+{"ts": "2026-05-25T10:06:12.385718+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API shut down"}
+{"ts": "2026-05-25T10:06:17.217935+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API starting up"}
+{"ts": "2026-05-25T10:06:17.217935+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API starting up"}
+{"ts": "2026-05-25T10:06:17.217935+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API starting up"}
+{"ts": "2026-05-25T10:06:17.217935+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API starting up"}
+{"ts": "2026-05-25T10:06:23.502966+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API starting up"}
+{"ts": "2026-05-25T10:06:44.338106+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API shut down"}
+{"ts": "2026-05-25T10:06:44.356545+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API shut down"}
+{"ts": "2026-05-25T10:06:44.356545+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API shut down"}
+{"ts": "2026-05-25T10:07:26.716403+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API starting up"}
+{"ts": "2026-05-25T10:08:04.773532+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: e98394eb"}
+{"ts": "2026-05-25T10:08:09.748497+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=e98394eb duration=4909ms sql=False"}
+{"ts": "2026-05-25T10:08:33.466452+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: fe776375"}
+{"ts": "2026-05-25T10:08:38.363410+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=fe776375 duration=4896ms sql=True"}
+{"ts": "2026-05-25T10:09:53.847160+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: d15875a0"}
+{"ts": "2026-05-25T10:09:54.520912+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 7091bb20"}
+{"ts": "2026-05-25T10:09:55.482869+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 5429b24a"}
+{"ts": "2026-05-25T10:09:56.571188+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 6be9b2fc"}
+{"ts": "2026-05-25T10:09:57.424967+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 3e6505c5"}
+{"ts": "2026-05-25T10:09:58.729679+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: bdbceca1"}
+{"ts": "2026-05-25T10:09:58.911939+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=7091bb20 duration=4390ms sql=True"}
+{"ts": "2026-05-25T10:09:59.295517+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=d15875a0 duration=5448ms sql=True"}
+{"ts": "2026-05-25T10:09:59.377827+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: a8ad1ffa"}
+{"ts": "2026-05-25T10:10:00.139740+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=5429b24a duration=4656ms sql=True"}
+{"ts": "2026-05-25T10:10:00.444263+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 58f51a7f"}
+{"ts": "2026-05-25T10:10:02.037028+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 16cf3ae8"}
+{"ts": "2026-05-25T10:10:02.957292+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 2fd8f6cb"}
+{"ts": "2026-05-25T10:10:02.962591+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=bdbceca1 duration=4232ms sql=True"}
+{"ts": "2026-05-25T10:10:02.970104+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=3e6505c5 duration=5545ms sql=True"}
+{"ts": "2026-05-25T10:10:03.976018+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 212ac322"}
+{"ts": "2026-05-25T10:10:04.327465+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: a3ebfa49"}
+{"ts": "2026-05-25T10:10:04.595719+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=a8ad1ffa duration=5217ms sql=True"}
+{"ts": "2026-05-25T10:10:05.228102+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6be9b2fc duration=8657ms sql=True"}
+{"ts": "2026-05-25T10:10:05.377803+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: f7314ebf"}
+{"ts": "2026-05-25T10:10:05.511259+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=16cf3ae8 duration=3473ms sql=True"}
+{"ts": "2026-05-25T10:10:07.272647+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 2befa0e6"}
+{"ts": "2026-05-25T10:10:07.489849+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 7ffe21b9"}
+{"ts": "2026-05-25T10:10:08.195882+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=212ac322 duration=4219ms sql=True"}
+{"ts": "2026-05-25T10:10:08.339419+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=58f51a7f duration=7895ms sql=True"}
+{"ts": "2026-05-25T10:10:08.387920+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: b70e2228"}
+{"ts": "2026-05-25T10:10:09.416389+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: b8614694"}
+{"ts": "2026-05-25T10:10:09.578261+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=2fd8f6cb duration=6621ms sql=True"}
+{"ts": "2026-05-25T10:10:10.246357+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=a3ebfa49 duration=5907ms sql=True"}
+{"ts": "2026-05-25T10:10:10.246357+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=f7314ebf duration=4836ms sql=True"}
+{"ts": "2026-05-25T10:10:10.472191+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: b14c74df"}
+{"ts": "2026-05-25T10:10:11.146167+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=2befa0e6 duration=3872ms sql=True"}
+{"ts": "2026-05-25T10:10:11.327620+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=7ffe21b9 duration=3836ms sql=True"}
+{"ts": "2026-05-25T10:10:11.455778+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: ee57d42f"}
+{"ts": "2026-05-25T10:10:12.368856+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: c46b1a80"}
+{"ts": "2026-05-25T10:10:13.474220+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: feb71bc1"}
+{"ts": "2026-05-25T10:10:14.418051+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 88cde6c7"}
+{"ts": "2026-05-25T10:10:15.011637+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=b70e2228 duration=6623ms sql=True"}
+{"ts": "2026-05-25T10:10:15.024352+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=b8614694 duration=5607ms sql=True"}
+{"ts": "2026-05-25T10:10:15.040353+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=b14c74df duration=4568ms sql=True"}
+{"ts": "2026-05-25T10:10:15.453503+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 708c9b8a"}
+{"ts": "2026-05-25T10:10:16.409542+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 1c855531"}
+{"ts": "2026-05-25T10:10:16.556494+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=ee57d42f duration=5100ms sql=True"}
+{"ts": "2026-05-25T10:10:17.494905+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 7d96b78e"}
+{"ts": "2026-05-25T10:10:18.739240+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=c46b1a80 duration=6369ms sql=True"}
+{"ts": "2026-05-25T10:10:19.326408+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=708c9b8a duration=3872ms sql=True"}
+{"ts": "2026-05-25T10:10:20.245140+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=1c855531 duration=3835ms sql=True"}
+{"ts": "2026-05-25T10:10:20.380862+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=feb71bc1 duration=6905ms sql=True"}
+{"ts": "2026-05-25T10:10:21.961402+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=88cde6c7 duration=7543ms sql=True"}
+{"ts": "2026-05-25T10:10:23.427686+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=7d96b78e duration=5932ms sql=True"}
+{"ts": "2026-05-25T10:12:59.497983+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: fe1bdf13"}
+{"ts": "2026-05-25T10:13:06.855241+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=fe1bdf13 duration=7356ms sql=True"}
+{"ts": "2026-05-25T10:15:32.580394+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=fe1bdf13 duration=6317ms sql=True"}
+{"ts": "2026-05-25T10:31:08.165241+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 516c8e71"}
+{"ts": "2026-05-25T10:31:12.365961+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=4201ms sql=True"}
+{"ts": "2026-05-25T10:36:19.796154+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=4283ms sql=False"}
+{"ts": "2026-05-25T10:37:52.723825+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=fe1bdf13 duration=4348ms sql=True"}
+{"ts": "2026-05-25T10:49:29.585439+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=5831ms sql=True"}
+{"ts": "2026-05-25T10:50:00.315927+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=5257ms sql=True"}
+{"ts": "2026-05-25T10:50:24.071269+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=516c8e71 duration=5263ms sql=False"}
+{"ts": "2026-05-25T15:42:50.251184+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session e98394eb"}
+{"ts": "2026-05-25T15:42:50.252165+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session fe776375"}
+{"ts": "2026-05-25T15:42:50.252676+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session d15875a0"}
+{"ts": "2026-05-25T15:42:50.253011+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session 7091bb20"}
+{"ts": "2026-05-25T15:42:50.253011+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session 5429b24a"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session 6be9b2fc"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session 3e6505c5"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session bdbceca1"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session a8ad1ffa"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session 58f51a7f"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session 16cf3ae8"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session 2fd8f6cb"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session 212ac322"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session a3ebfa49"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session f7314ebf"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session 2befa0e6"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session 7ffe21b9"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session b70e2228"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session b8614694"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session b14c74df"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session ee57d42f"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session c46b1a80"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session feb71bc1"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session 88cde6c7"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session 708c9b8a"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session 1c855531"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session 7d96b78e"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session fe1bdf13"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session 516c8e71"}
+{"ts": "2026-05-25T15:42:50.253518+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 6c7466c5"}
+{"ts": "2026-05-25T15:42:56.306649+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=6053ms sql=True"}
+{"ts": "2026-05-25T15:43:56.062418+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=17944ms sql=True"}
+{"ts": "2026-05-25T15:47:25.331647+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=4677ms sql=True"}
+{"ts": "2026-05-25T15:48:49.803571+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=4541ms sql=True"}
+{"ts": "2026-05-25T15:51:18.239260+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=12728ms sql=True"}
+{"ts": "2026-05-25T15:51:48.054314+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 1133744a"}
+{"ts": "2026-05-25T15:51:51.950974+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=1133744a duration=3895ms sql=False"}
+{"ts": "2026-05-25T15:52:11.236044+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=1133744a duration=4223ms sql=False"}
+{"ts": "2026-05-25T15:52:42.908377+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=1133744a duration=9835ms sql=False"}
+{"ts": "2026-05-25T15:53:24.962430+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 6fa443e8"}
+{"ts": "2026-05-25T15:53:29.290451+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6fa443e8 duration=4327ms sql=False"}
+{"ts": "2026-05-25T15:53:30.855660+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=1133744a duration=21042ms sql=True"}
+{"ts": "2026-05-25T15:54:01.829558+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6fa443e8 duration=18146ms sql=True"}
+{"ts": "2026-05-25T15:54:16.029931+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=5800ms sql=True"}
+{"ts": "2026-05-25T15:54:31.739318+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=4678ms sql=True"}
+{"ts": "2026-05-25T15:55:12.689739+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=15612ms sql=True"}
+{"ts": "2026-05-25T15:57:10.744433+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=12011ms sql=True"}
+{"ts": "2026-05-25T15:58:33.456867+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=4629ms sql=True"}
+{"ts": "2026-05-25T15:59:10.135510+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=8127ms sql=True"}
+{"ts": "2026-05-25T16:00:09.374235+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=5572ms sql=True"}
+{"ts": "2026-05-25T16:00:23.914356+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=3620ms sql=True"}
+{"ts": "2026-05-25T16:00:40.658467+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=5156ms sql=True"}
+{"ts": "2026-05-25T16:00:58.064231+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=4495ms sql=True"}
+{"ts": "2026-05-25T16:01:26.951159+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=6804ms sql=False"}
+{"ts": "2026-05-25T16:02:04.908851+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=9670ms sql=True"}
+{"ts": "2026-05-25T16:03:43.153459+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=20824ms sql=True"}
+{"ts": "2026-05-25T16:04:11.395803+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=5244ms sql=True"}
+{"ts": "2026-05-25T16:04:43.013817+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=20442ms sql=False"}
+{"ts": "2026-05-25T16:04:59.207407+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=5401ms sql=True"}
+{"ts": "2026-05-25T16:05:26.512764+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=21304ms sql=False"}
+{"ts": "2026-05-25T16:07:03.815587+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=5136ms sql=True"}
+{"ts": "2026-05-25T16:07:32.793484+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=4707ms sql=True"}
+{"ts": "2026-05-25T16:07:40.465037+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=4742ms sql=True"}
+{"ts": "2026-05-25T16:07:50.962454+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=5758ms sql=True"}
+{"ts": "2026-05-25T16:08:05.912993+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=5068ms sql=False"}
+{"ts": "2026-05-25T16:08:45.611137+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=4899ms sql=True"}
+{"ts": "2026-05-25T16:11:10.992215+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=5551ms sql=True"}
+{"ts": "2026-05-25T16:11:43.595252+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=6614ms sql=False"}
+{"ts": "2026-05-25T16:12:14.240798+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=6436ms sql=True"}
+{"ts": "2026-05-25T16:15:54.139577+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=10847ms sql=True"}
+{"ts": "2026-05-25T16:16:35.277189+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=16088ms sql=False"}
+{"ts": "2026-05-25T16:19:51.486822+00:00", "level": "WARNING", "logger": "admissions.app", "msg": "Chat timeout for session 6c7466c5 after 90010ms"}
+{"ts": "2026-05-25T16:20:05.165830+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=80450ms sql=True"}
+{"ts": "2026-05-25T16:20:16.848519+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=32069ms sql=True"}
+{"ts": "2026-05-25T16:20:25.498108+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=6312ms sql=True"}
+{"ts": "2026-05-25T16:20:53.335406+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=19104ms sql=True"}
+{"ts": "2026-05-25T16:21:19.209325+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=4959ms sql=True"}
+{"ts": "2026-05-25T16:22:05.539835+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=5137ms sql=True"}
+{"ts": "2026-05-25T16:22:44.053601+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=6c7466c5 duration=5229ms sql=False"}
+{"ts": "2026-05-26T03:49:20.517364+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session 6c7466c5"}
+{"ts": "2026-05-26T03:49:20.518594+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session 1133744a"}
+{"ts": "2026-05-26T03:49:20.519906+00:00", "level": "DEBUG", "logger": "admissions.app", "msg": "Evicting expired session 6fa443e8"}
+{"ts": "2026-05-26T03:49:20.519906+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 2ee50552"}
+{"ts": "2026-05-26T03:49:24.789669+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=2ee50552 duration=4270ms sql=True"}
+{"ts": "2026-05-26T03:49:51.934737+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: 953d1f87"}
+{"ts": "2026-05-26T03:49:55.579859+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=953d1f87 duration=3644ms sql=True"}
+{"ts": "2026-05-26T03:49:59.655297+00:00", "level": "INFO", "logger": "admissions.app", "msg": "New session created: d35c4551"}
+{"ts": "2026-05-26T03:50:03.046003+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=d35c4551 duration=3390ms sql=True"}
+{"ts": "2026-05-26T03:50:12.679350+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=d35c4551 duration=3094ms sql=True"}
+{"ts": "2026-05-26T03:50:30.012223+00:00", "level": "INFO", "logger": "admissions.app", "msg": "session=d35c4551 duration=4834ms sql=True"}
+{"ts": "2026-05-26T03:51:00.125573+00:00", "level": "INFO", "logger": "admissions.app", "msg": "Takshashila Admissions API shut down"}
