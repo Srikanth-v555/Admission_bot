@@ -1,0 +1,9 @@
+services:
+  admission-bot:
+    build: .
+    image: admission-bot:latest
+    container_name: admission-bot
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env

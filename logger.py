@@ -16,7 +16,20 @@ AUDIT_LOG = LOG_DIR / "audit.log"
 class _JsonFormatter(logging.Formatter):
     """Emit each record as a single-line JSON object."""
 
-    _AUDIT_FIELDS = ("session_id", "user_message", "sql", "answer", "answer_length", "duration_ms", "error")
+    _AUDIT_FIELDS = (
+        "session_id",
+        "session_short",
+        "client_ip",
+        "user_agent",
+        "user_message",
+        "sql",
+        "source",
+        "rows_count",
+        "answer",
+        "answer_length",
+        "duration_ms",
+        "error",
+    )
 
     def format(self, record: logging.LogRecord) -> str:
         payload: dict = {

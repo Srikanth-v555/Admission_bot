@@ -2,6 +2,7 @@
 import argparse
 import asyncio
 import json
+import logging
 import os
 import re
 from dataclasses import dataclass
@@ -25,10 +26,13 @@ from tenacity import retry, stop_after_attempt, wait_exponential
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "admissions.db"
 MODEL_NAME = "gemini-2.5-flash"
-TEMPERATURE = 0.5
+TEMPERATURE = 0
 UNIVERSITY_URL = "https://takshashilauniv.ac.in/"
+MAX_HISTORY_MESSAGES = 12
+app_logger = logging.getLogger("admissions.app")
 
 TRANSPORT_SQL = "SELECT bus_no, route_name FROM transport_routes ORDER BY bus_no;"
+DEPARTMENT_LIST_SQL = "SELECT DISTINCT school FROM courses ORDER BY school;"
 TRANSPORT_KEYWORDS = (
     "transport",
     "bus",
@@ -45,6 +49,154 @@ TRANSPORT_KEYWORDS = (
     "ಬಸ್",
 )
 
+COURSE_SELECT_COLUMNS = "school, program, duration_years, course_fees, eligibility"
+COURSE_INTENT_WORDS = (
+    "course",
+    "courses",
+    "cost",
+    "program",
+    "programs",
+    "degree",
+    "fees",
+    "fee",
+    "price",
+    "eligibility",
+    "duration",
+    "details",
+    "detailes",
+    "admission",
+    "admissions",
+    "agri",
+    "agriculture",
+    "agricultural",
+)
+QUESTION_STOPWORDS = {
+    "a",
+    "about",
+    "admission",
+    "admissions",
+    "all",
+    "an",
+    "and",
+    "any",
+    "are",
+    "available",
+    "availability",
+    "college",
+    "course",
+    "courses",
+    "cost",
+    "degree",
+    "detail",
+    "details",
+    "detailes",
+    "do",
+    "does",
+    "duration",
+    "eligibility",
+    "fee",
+    "fees",
+    "for",
+    "give",
+    "has",
+    "have",
+    "how",
+    "in",
+    "info",
+    "information",
+    "is",
+    "iruka",
+    "list",
+    "me",
+    "much",
+    "of",
+    "offer",
+    "offered",
+    "offers",
+    "program",
+    "programs",
+    "price",
+    "requirement",
+    "requirements",
+    "show",
+    "takshashila",
+    "tell",
+    "the",
+    "there",
+    "university",
+    "what",
+    "which",
+    "with",
+}
+DEGREE_WORDS = {
+    "ba",
+    "bba",
+    "bca",
+    "bcom",
+    "bfa",
+    "blis",
+    "bpa",
+    "bsc",
+    "bsw",
+    "btech",
+    "m",
+    "ma",
+    "mba",
+    "mbbs",
+    "mca",
+    "mcom",
+    "mlis",
+    "msc",
+    "msw",
+    "mtech",
+    "ph",
+    "phd",
+    "tech",
+}
+QUESTION_ALIASES: tuple[tuple[str, str], ...] = (
+    (r"\bdeoartment\b", "department"),
+    (r"\bdepartmant\b", "department"),
+    (r"\bdeparment\b", "department"),
+    (r"\bdept\b", "department"),
+    (r"\bdepts\b", "departments"),
+    (r"\bpsycology\b", "psychology"),
+    (r"\bpyschology\b", "psychology"),
+    (r"\bpsychlogy\b", "psychology"),
+    (r"\bphycology\b", "psychology"),
+    (r"\bbehavioural\b", "behavioral"),
+)
+DEGREE_PATTERNS: tuple[tuple[str, str], ...] = (
+    (r"\bb[\s.\-]*tech\b", "(REPLACE(LOWER(program),'.','') LIKE '%btech%' OR REPLACE(LOWER(program),'.','') LIKE '%b tech%')"),
+    (r"\bb[\s.\-]*sc\b", "REPLACE(LOWER(program),'.','') LIKE '%bsc%'"),
+    (r"\bb[\s.\-]*a\b", "(REPLACE(LOWER(program),'.','') LIKE '%ba %' OR REPLACE(LOWER(program),'.','') LIKE 'ba %')"),
+    (r"\bb[\s.\-]*c[\s.\-]*a\b", "REPLACE(LOWER(program),'.','') LIKE '%bca%'"),
+    (r"\bb[\s.\-]*b[\s.\-]*a\b", "REPLACE(LOWER(program),'.','') LIKE '%bba%'"),
+    (r"\bb[\s.\-]*com\b", "(REPLACE(LOWER(program),'.','') LIKE '%bcom%' OR LOWER(program) LIKE '%b com%')"),
+    (r"\bb[\s.\-]*f[\s.\-]*a\b", "REPLACE(LOWER(program),'.','') LIKE '%bfa%'"),
+    (r"\bb[\s.\-]*p[\s.\-]*a\b", "REPLACE(LOWER(program),'.','') LIKE '%bpa%'"),
+    (r"\bb[\s.\-]*s[\s.\-]*w\b", "REPLACE(LOWER(program),'.','') LIKE '%bsw%'"),
+    (r"\bblis\b", "REPLACE(LOWER(program),'.','') LIKE '%blis%'"),
+    (r"\bm[\s.\-]*tech\b", "(REPLACE(LOWER(program),'.','') LIKE '%mtech%' OR REPLACE(LOWER(program),'.','') LIKE '%m tech%')"),
+    (r"\bm[\s.\-]*sc\b", "REPLACE(LOWER(program),'.','') LIKE '%msc%'"),
+    (r"\bm[\s.\-]*a\b", "(REPLACE(LOWER(program),'.','') LIKE '%ma %' OR REPLACE(LOWER(program),'.','') LIKE 'ma %')"),
+    (r"\bm[\s.\-]*com\b", "(REPLACE(LOWER(program),'.','') LIKE '%mcom%' OR LOWER(program) LIKE '%m com%')"),
+    (r"\bm[\s.\-]*b[\s.\-]*a\b", "(LOWER(program) LIKE '%business administration%' OR LOWER(program) LIKE '%mba%')"),
+    (r"\bm[\s.\-]*c[\s.\-]*a\b", "(LOWER(program) LIKE '%master of computer applications%' OR LOWER(program) LIKE '%mca%')"),
+    (r"\bm[\s.\-]*s[\s.\-]*w\b", "LOWER(program) LIKE '%social work%'"),
+    (r"\bmlis\b", "LOWER(program) LIKE '%library and information%'"),
+    (r"\bmbbs\b", "(LOWER(program) LIKE '%mbbs%' OR LOWER(program) LIKE '%medical sciences%')"),
+    (r"\bph[\s.\-]*d\b", "LOWER(program) LIKE '%phd%'"),
+)
+SUBJECT_PATTERNS: tuple[tuple[str, str], ...] = (
+    (
+        r"\bpsych(?:ology|ological)?\b|\bbehavioral\b",
+        "(LOWER(program) LIKE '%psychology%' OR LOWER(program) LIKE '%behavioral%')",
+    ),
+    (
+        r"\bagri(?:culture|cultural)?\b",
+        "LOWER(school) LIKE '%agricultural%'",
+    ),
+)
 BUSINESS_RULES = """
 ── INTENT ROUTING ──
 - CRITICAL: Any question about whether a specific course/program exists ("do you have X?", "is X available?", "do you offer X?") → always intent "sql", query courses table. Never answer program-existence questions with intent "chat".
@@ -150,6 +302,7 @@ DB has mixed spacing ("B Tech" with space and "BTECH" without) — always OR bot
 - Nursing           → LIKE '%nursing%'
 - Nutrition/Dietetics/Dietics → LIKE '%nutrition%' OR LIKE '%dietic%'
 - Psychology/Behavioral Health → LIKE '%psychology%' OR LIKE '%behavioral%'
+- Common misspellings such as "psycology", "pyschology", "psychlogy", or "phycology" mean Psychology → LIKE '%psychology%' OR LIKE '%behavioral%'
 - Social Work/SW    → LIKE '%social work%'
 - Emergency/EMT     → LIKE '%emergency%'
 - Psychiatric/Mental Health → LIKE '%psychiatric%'
@@ -158,7 +311,7 @@ DB has mixed spacing ("B Tech" with space and "BTECH" without) — always OR bot
 - Fine Arts/BFA     → LIKE '%fine arts%'
 - Performing Arts/BPA → LIKE '%performing arts%'
 - Defence/Defense/Strategic → LIKE '%defense%' OR LIKE '%defence%' OR LIKE '%strategic%'
-- Agriculture/Agri  → LIKE '%agricult%'
+- Agriculture/Agri  → LOWER(school) LIKE '%agricultural%' for broad agriculture-course listings; use program keywords for specific agriculture subjects.
 - Agronomy          → LIKE '%agronomy%'
 - Entomology        → LIKE '%entomology%'
 - Plant Pathology   → LIKE '%plant pathology%'
@@ -202,11 +355,23 @@ Output: {"intent":"sql","sql":"SELECT school, program, course_fees, eligibility 
 
 Example 3
 User: BTECH AIDS / B Tech AIDS
-Output: {"intent":"sql","sql":"SELECT school, program, duration_years, course_fees, eligibility FROM courses WHERE (REPLACE(LOWER(program),'.','') LIKE '%btech%' OR REPLACE(LOWER(program),'.','') LIKE '%b tech%') AND LOWER(program) LIKE '%artificial intelligence%' AND LOWER(program) LIKE '%data science%' LIMIT 10;"}
+Output: {"intent":"sql","sql":"SELECT school, program, duration_years, course_fees, eligibility FROM courses WHERE (REPLACE(LOWER(program),'.','') LIKE '%btech%' OR REPLACE(LOWER(program),'.','') LIKE '%b tech%') AND (LOWER(program) LIKE '%ai ds%' OR (LOWER(program) LIKE '%artificial intelligence%' AND LOWER(program) LIKE '%data science%')) LIMIT 10;"}
 
 Example 4
 User: BCA AIML?
-Output: {"intent":"sql","sql":"SELECT school, program, duration_years, course_fees, eligibility FROM courses WHERE REPLACE(LOWER(program),'.','') LIKE '%bca%' AND LOWER(program) LIKE '%artificial intelligence%' AND LOWER(program) LIKE '%machine learning%' LIMIT 10;"}
+Output: {"intent":"sql","sql":"SELECT school, program, duration_years, course_fees, eligibility FROM courses WHERE REPLACE(LOWER(program),'.','') LIKE '%bca%' AND (LOWER(program) LIKE '%ai ml%' OR (LOWER(program) LIKE '%artificial intelligence%' AND LOWER(program) LIKE '%machine learning%')) LIMIT 10;"}
+
+Example 4a
+User: B Tech AIML
+Output: {"intent":"sql","sql":"SELECT school, program, duration_years, course_fees, eligibility FROM courses WHERE (REPLACE(LOWER(program),'.','') LIKE '%btech%' OR REPLACE(LOWER(program),'.','') LIKE '%b tech%') AND (LOWER(program) LIKE '%ai ml%' OR (LOWER(program) LIKE '%artificial intelligence%' AND LOWER(program) LIKE '%machine learning%')) LIMIT 10;"}
+
+Example 4b
+User: b tech computr scence fees
+Output: {"intent":"sql","sql":"SELECT school, program, duration_years, course_fees, eligibility FROM courses WHERE (REPLACE(LOWER(program),'.','') LIKE '%btech%' OR REPLACE(LOWER(program),'.','') LIKE '%b tech%') AND LOWER(program) LIKE '%computer science%' LIMIT 10;"}
+
+Example 4c
+User: hotl managment course
+Output: {"intent":"sql","sql":"SELECT school, program, duration_years, course_fees, eligibility FROM courses WHERE LOWER(program) LIKE '%hotel%' OR LOWER(program) LIKE '%hospitality%' OR LOWER(program) LIKE '%catering%' OR LOWER(school) LIKE '%hotel%' LIMIT 20;"}
 
 Example 5
 User: BA Tamil details
@@ -343,6 +508,14 @@ Rules:
 - Generate SQLite-compatible SQL only.
 - Read-only queries only. Never generate INSERT, UPDATE, DELETE, DROP, ALTER, CREATE, PRAGMA, ATTACH, DETACH, or VACUUM.
 - Never query tables or columns outside the schema.
+- Before generating SQL for course/program searches, normalize common course abbreviations and obvious spelling mistakes silently. Query using the corrected canonical DB terms, not the user's misspelled/raw words.
+- Never use raw abbreviations like AIDS, AIML, CSE, ECE, or IT as the only LIKE pattern when they clearly mean a specialization. Expand them using the business rules first.
+- For AIML / AI ML, search both DB shorthand and expanded meaning: LOWER(program) LIKE '%ai ml%' OR (LOWER(program) LIKE '%artificial intelligence%' AND LOWER(program) LIKE '%machine learning%').
+- For AIDS / AI DS, search both DB shorthand and expanded meaning: LOWER(program) LIKE '%ai ds%' OR (LOWER(program) LIKE '%artificial intelligence%' AND LOWER(program) LIKE '%data science%').
+- Examples of normalization: "b tech aids" means B Tech + artificial intelligence + data science; "bca aiml" means BCA + artificial intelligence + machine learning; "computr scence" means computer science; "hotl managment" means hotel management; "psycology" means psychology.
+- If a spelling/abbreviation is ambiguous, search broadly with safe OR conditions using likely canonical terms. Do not invent a program name.
+- Use the conversation history to resolve follow-up questions. If the latest user asks only "fees?", "how much fee?", "eligibility?", "duration?", or similar, keep the same course/program/school from the immediately previous course question and query that same course data.
+- Do not switch to a different program on a follow-up unless the latest user message clearly names a new program or subject.
 - Do not wrap the JSON in markdown.
 """
 
@@ -479,6 +652,7 @@ class AssistantResponse:
     answer: str
     sql: str | None
     rows: list[dict[str, Any]]
+    source: str
 
 
 def api_key() -> str:
@@ -491,6 +665,203 @@ def api_key() -> str:
 def is_transport_question(question: str) -> bool:
     lowered = question.lower()
     return any(keyword.lower() in lowered for keyword in TRANSPORT_KEYWORDS)
+
+
+def is_department_list_question(question: str) -> bool:
+    normalized = normalize_question(question)
+    has_department_word = re.search(r"\bdepartments?\b", normalized)
+    has_schools_word = re.search(r"\bschools\b", normalized)
+    has_list_word = re.search(
+        r"\b(all|available|list|show|what|which|total)\b",
+        normalized,
+    )
+    asks_hierarchy = re.search(r"\b(organogram|hierarchy|hirearchy|structure)\b", normalized)
+
+    if has_schools_word and degree_condition(normalized):
+        return False
+
+    return bool((has_department_word or (has_schools_word and has_list_word)) or asks_hierarchy)
+
+
+def normalize_question(question: str) -> str:
+    normalized = question.lower()
+    for pattern, replacement in QUESTION_ALIASES:
+        normalized = re.sub(pattern, replacement, normalized, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", normalized).strip()
+
+
+def sql_literal(value: str) -> str:
+    return value.replace("'", "''")
+
+
+def degree_condition(question: str) -> str | None:
+    normalized = normalize_question(question)
+    for pattern, condition in DEGREE_PATTERNS:
+        if re.search(pattern, normalized, flags=re.IGNORECASE):
+            return condition
+    return None
+
+
+def subject_condition(question: str) -> str | None:
+    normalized = normalize_question(question)
+    if re.search(r"\bagri(?:culture|cultural)?\b", normalized, flags=re.IGNORECASE):
+        if "economics" in normalized or "economic" in normalized:
+            return "(LOWER(school) LIKE '%agricultural%' AND LOWER(program) LIKE '%economics%')"
+        return "LOWER(school) LIKE '%agricultural%'"
+    for pattern, condition in SUBJECT_PATTERNS:
+        if re.search(pattern, normalized, flags=re.IGNORECASE):
+            return condition
+    return None
+
+
+def course_question_likely(question: str) -> bool:
+    normalized = normalize_question(question)
+    if degree_condition(normalized):
+        return True
+    if subject_condition(normalized):
+        return True
+    return any(word in normalized for word in COURSE_INTENT_WORDS)
+
+
+def meaningful_terms(question: str) -> list[str]:
+    words = re.findall(r"[a-zA-Z][a-zA-Z0-9+]*", normalize_question(question))
+    terms: list[str] = []
+    for word in words:
+        if len(word) < 2 or word in QUESTION_STOPWORDS or word in DEGREE_WORDS:
+            continue
+        if word not in terms:
+            terms.append(word)
+    return terms[:6]
+
+
+def program_keyword_condition(terms: list[str]) -> str | None:
+    clauses = [
+        f"REPLACE(LOWER(program),'.','') LIKE '%{sql_literal(term)}%'"
+        for term in terms
+    ]
+    if not clauses:
+        return None
+    return f"({' OR '.join(clauses)})"
+
+
+def deterministic_course_sql(question: str) -> str | None:
+    condition = degree_condition(question)
+    subject = subject_condition(question)
+    if condition and subject:
+        condition = f"({condition}) AND ({subject})"
+    elif condition:
+        if meaningful_terms(question):
+            return None
+    elif subject:
+        condition = subject
+    if not condition:
+        return None
+    return (
+        f"SELECT {COURSE_SELECT_COLUMNS} FROM courses "
+        f"WHERE {condition} ORDER BY school, program LIMIT 20;"
+    )
+
+
+def fallback_course_search_sql(question: str) -> str | None:
+    terms = meaningful_terms(question)
+    if not terms:
+        return None
+
+    clauses = []
+    for term in terms:
+        escaped = sql_literal(term)
+        clauses.append(f"REPLACE(LOWER(program),'.','') LIKE '%{escaped}%'")
+        clauses.append(f"LOWER(school) LIKE '%{escaped}%'")
+
+    return (
+        f"SELECT {COURSE_SELECT_COLUMNS} FROM courses "
+        f"WHERE {' OR '.join(clauses)} ORDER BY school, program LIMIT 20;"
+    )
+
+
+def course_sql_from_rows(rows: list[dict[str, Any]]) -> str | None:
+    course_rows = [
+        row
+        for row in rows
+        if row.get("school") and row.get("program")
+    ]
+    if not course_rows:
+        return None
+
+    clauses = []
+    for row in course_rows[:20]:
+        school = sql_literal(str(row["school"]).lower())
+        program = sql_literal(str(row["program"]).lower())
+        clauses.append(
+            f"(LOWER(school) = '{school}' AND LOWER(program) = '{program}')"
+        )
+
+    return (
+        f"SELECT {COURSE_SELECT_COLUMNS} FROM courses "
+        f"WHERE {' OR '.join(clauses)} ORDER BY school, program;"
+    )
+
+
+def has_explicit_course_reference(question: str) -> bool:
+    return bool(degree_condition(question) or meaningful_terms(question))
+
+
+def is_course_followup_question(question: str) -> bool:
+    normalized = normalize_question(question)
+    if has_explicit_course_reference(normalized):
+        return False
+    return bool(
+        re.search(
+            r"\b(fee|fees|cost|price|eligibility|eligible|duration|years?|how much)\b",
+            normalized,
+        )
+    )
+
+
+def is_ambiguous_course_detail_question(question: str) -> bool:
+    normalized = normalize_question(question)
+    if has_explicit_course_reference(normalized) or is_course_followup_question(normalized):
+        return False
+    asks_for_details = re.search(
+        r"\b(details?|detailes|information|info)\b",
+        normalized,
+    )
+    mentions_course = re.search(r"\b(courses?|programs?)\b", normalized)
+    broad_listing = re.search(
+        r"\b(all|available|availability|list|show|overview|how many|total|which|what)\b",
+        normalized,
+    )
+    return bool(asks_for_details and mentions_course and not broad_listing)
+
+
+def is_courses_query(sql: str | None) -> bool:
+    return bool(sql and " from courses " in f" {sql.lower()} ")
+
+
+def is_department_list_sql(sql: str | None) -> bool:
+    if not sql:
+        return False
+    normalized_sql = re.sub(r"\s+", " ", sql.strip().rstrip(";").lower())
+    expected_sql = re.sub(r"\s+", " ", DEPARTMENT_LIST_SQL.strip().rstrip(";").lower())
+    return normalized_sql == expected_sql
+
+
+def answer_department_list(question: str, rows: list[dict[str, Any]]) -> str:
+    schools = [str(row["school"]).strip() for row in rows if row.get("school")]
+    lines = ["Takshashila University has the following schools/departments:"]
+    lines.extend(f"- {school}" for school in schools)
+
+    normalized = normalize_question(question)
+    if re.search(r"\b(organogram|hierarchy|hirearchy|structure)\b", normalized):
+        lines.extend(
+            [
+                "",
+                "Organogram hierarchy details are not currently available in the admissions database.",
+                CONTACT_INFO,
+            ]
+        )
+
+    return "\n".join(lines)
 
 
 def schema_text(engine: Engine) -> str:
@@ -643,31 +1014,57 @@ class AdmissionSQLAssistant:
     def __init__(self) -> None:
         self._init_shared()
         self.history: list[BaseMessage] = []
+        self.last_course_rows: list[dict[str, Any]] = []
 
     def _execute_sql(self, sql: str) -> list[dict[str, Any]]:
         with self.__class__._engine.connect() as connection:
             result = connection.execute(text(sql))
             return [dict(row) for row in result.mappings().all()]
 
+    def transcript(self) -> list[dict[str, str]]:
+        messages: list[dict[str, str]] = []
+        for message in self.history:
+            if isinstance(message, HumanMessage):
+                role = "user"
+            elif isinstance(message, AIMessage):
+                role = "bot"
+            else:
+                continue
+            messages.append({"role": role, "text": str(message.content)})
+        return messages
+
     async def plan_sql(self, question: str) -> str | None:
+        if is_transport_question(question):
+            return TRANSPORT_SQL
+
+        if is_department_list_question(question):
+            return DEPARTMENT_LIST_SQL
+
+        if is_course_followup_question(question):
+            followup_sql = course_sql_from_rows(self.last_course_rows)
+            if followup_sql:
+                return validate_sql(followup_sql)
+
+        forced_sql = deterministic_course_sql(question)
+        if forced_sql:
+            return validate_sql(forced_sql)
+
         raw = await _invoke_with_retry(
             self.__class__._sql_chain,
             {
                 "schema": self.__class__._schema,
                 "business_rules": BUSINESS_RULES,
                 "examples": SQL_EXAMPLES,
-                "history": self.history,
+                "history": self.history[-6:],
                 "question": question,
             },
         )
         plan = parse_json_response(raw)
         sql = plan.get("sql") if plan.get("intent") == "sql" else None
 
-        if is_transport_question(question):
-            sql = TRANSPORT_SQL
-
         if not sql:
-            return None
+            fallback_sql = fallback_course_search_sql(question) if course_question_likely(question) else None
+            return validate_sql(fallback_sql) if fallback_sql else None
         validated = validate_sql(sql)
         return fix_program_likes(validated)
 
@@ -676,12 +1073,43 @@ class AdmissionSQLAssistant:
         rows: list[dict[str, Any]] = []
         error = ""
 
+        if is_ambiguous_course_detail_question(question):
+            answer = (
+                "Which course would you like details for? "
+                "Please share the course name, for example BCA, MBA, or B Tech CSE."
+            )
+            self.history.extend([HumanMessage(content=question), AIMessage(content=answer)])
+            self.history = self.history[-MAX_HISTORY_MESSAGES:]
+            return AssistantResponse(answer=answer, sql=None, rows=[], source="Clarification")
+
         try:
             sql = await self.plan_sql(question)
             if sql:
                 rows = await asyncio.to_thread(self._execute_sql, sql)
+                if not rows and is_courses_query(sql) and course_question_likely(question):
+                    fallback_sql = fallback_course_search_sql(question)
+                    if fallback_sql and fallback_sql != sql:
+                        fallback_sql = validate_sql(fallback_sql)
+                        fallback_rows = await asyncio.to_thread(self._execute_sql, fallback_sql)
+                        if fallback_rows:
+                            app_logger.info(
+                                "Course fallback recovered rows=%d for question=%r",
+                                len(fallback_rows),
+                                question,
+                            )
+                            sql = fallback_sql
+                            rows = fallback_rows
+                if rows and is_courses_query(sql):
+                    self.last_course_rows = rows
         except Exception as exc:
             error = str(exc)
+            app_logger.warning("SQL planning/execution failed for question=%r: %s", question, error)
+
+        if sql and rows and is_department_list_sql(sql):
+            answer = answer_department_list(question, rows)
+            self.history.extend([HumanMessage(content=question), AIMessage(content=answer)])
+            self.history = self.history[-MAX_HISTORY_MESSAGES:]
+            return AssistantResponse(answer=answer, sql=sql, rows=rows, source="SQL direct")
 
         web_context = ""
         if not rows and not error:
@@ -699,8 +1127,15 @@ class AdmissionSQLAssistant:
             },
         )
         answer = strip_markdown(raw_answer)
+        if sql and rows:
+            source = "SQL + Gemini"
+        elif sql:
+            source = "Gemini with SQL attempt"
+        else:
+            source = "Gemini only"
         self.history.extend([HumanMessage(content=question), AIMessage(content=answer)])
-        return AssistantResponse(answer=answer, sql=sql, rows=rows)
+        self.history = self.history[-MAX_HISTORY_MESSAGES:]
+        return AssistantResponse(answer=answer, sql=sql, rows=rows, source=source)
 
 
 def main() -> None:

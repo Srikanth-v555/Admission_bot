@@ -20,12 +20,30 @@ from logger import app_logger, audit_logger
 load_dotenv()
 
 SESSION_TTL = 7200  # seconds — 2-hour idle timeout
-SECRET_KEY = os.environ.get("SECRET_KEY", "takshashila-admissions-2024")
+SECRET_KEY = os.environ.get("SECRET_KEY")
+if not SECRET_KEY:
+    raise RuntimeError("SECRET_KEY must be set in .env for production sessions.")
+SESSION_HTTPS_ONLY = os.environ.get("SESSION_HTTPS_ONLY", "true").lower() in {"1", "true", "yes", "on"}
 CHAT_TIMEOUT = 90  # seconds — max time for one LLM response before returning an error
 
 # uid -> {"bot": AdmissionSQLAssistant, "ts": float, "lock": asyncio.Lock}
 _store: dict[str, dict] = {}
 _store_lock = asyncio.Lock()
+
+
+def _session_public_id(uid: str) -> str:
+    return uid[:8].upper()
+
+
+def _client_ip(request: Request) -> str:
+    forwarded_for = request.headers.get("x-forwarded-for", "")
+    if forwarded_for:
+        return forwarded_for.split(",", 1)[0].strip()
+    return request.client.host if request.client else ""
+
+
+def _user_agent(request: Request) -> str:
+    return request.headers.get("user-agent", "")
 
 
 async def _get_or_create_session(uid: str) -> dict:
@@ -55,7 +73,13 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Takshashila Admissions Chatbot API", version="1.0.0", lifespan=lifespan)
-app.add_middleware(SessionMiddleware, secret_key=SECRET_KEY, max_age=SESSION_TTL)
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=SECRET_KEY,
+    max_age=SESSION_TTL,
+    same_site="lax",
+    https_only=SESSION_HTTPS_ONLY,
+)
 
 BASE_DIR = Path(__file__).resolve().parent
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
@@ -69,7 +93,17 @@ async def _global_exception_handler(request: Request, exc: Exception):
 
 @app.get("/")
 async def index(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html")
+
+
+@app.get("/session")
+async def session_info(request: Request):
+    uid: str = request.session.get("uid") or str(uuid.uuid4())
+    request.session["uid"] = uid
+    sess = await _get_or_create_session(uid)
+    async with sess["lock"]:
+        history = sess["bot"].transcript()
+    return JSONResponse({"session_id": _session_public_id(uid), "history": history})
 
 
 @app.post("/chat")
@@ -86,6 +120,9 @@ async def chat(request: Request):
 
     uid: str = request.session.get("uid") or str(uuid.uuid4())
     request.session["uid"] = uid
+    session_short = _session_public_id(uid)
+    client_ip = _client_ip(request)
+    user_agent = _user_agent(request)
 
     sess = await _get_or_create_session(uid)
     start = time.time()
@@ -95,13 +132,17 @@ async def chat(request: Request):
             resp = await asyncio.wait_for(sess["bot"].ask(message), timeout=CHAT_TIMEOUT)
         except asyncio.TimeoutError:
             duration_ms = round((time.time() - start) * 1000)
-            app_logger.warning("Chat timeout for session %s after %dms", uid[:8], duration_ms)
+            app_logger.warning("Chat timeout for session %s after %dms", session_short, duration_ms)
             audit_logger.warning(
                 "chat_timeout",
                 extra={
                     "session_id": uid,
+                    "session_short": session_short,
+                    "client_ip": client_ip,
+                    "user_agent": user_agent,
                     "user_message": message,
                     "sql": "",
+                    "rows_count": 0,
                     "answer": "",
                     "answer_length": 0,
                     "duration_ms": duration_ms,
@@ -115,13 +156,17 @@ async def chat(request: Request):
         except Exception as exc:
             duration_ms = round((time.time() - start) * 1000)
             error_msg = str(exc)
-            app_logger.error("Chat error for session %s: %s", uid[:8], error_msg, exc_info=True)
+            app_logger.error("Chat error for session %s: %s", session_short, error_msg, exc_info=True)
             audit_logger.error(
                 "chat_error",
                 extra={
                     "session_id": uid,
+                    "session_short": session_short,
+                    "client_ip": client_ip,
+                    "user_agent": user_agent,
                     "user_message": message,
                     "sql": "",
+                    "rows_count": 0,
                     "answer": "",
                     "answer_length": 0,
                     "duration_ms": duration_ms,
@@ -132,7 +177,16 @@ async def chat(request: Request):
 
     duration_ms = round((time.time() - start) * 1000)
     app_logger.info(
-        "session=%s duration=%dms sql=%s", uid[:8], duration_ms, bool(resp.sql)
+        "\n=== LIVE CHAT ===\nSession: %s\nIP: %s\nBrowser: %s\nQuestion: %s\nSource: %s\nRows: %d\nSQL: %s\nAnswer: %s\nDuration: %dms\n=================",
+        session_short,
+        client_ip,
+        user_agent[:180],
+        message,
+        resp.source,
+        len(resp.rows),
+        resp.sql or "No SQL",
+        resp.answer[:1200],
+        duration_ms,
     )
     audit_logger.info(
         "Q: %s | A: %s",
@@ -140,8 +194,13 @@ async def chat(request: Request):
         resp.answer,
         extra={
             "session_id": uid,
+            "session_short": session_short,
+            "client_ip": client_ip,
+            "user_agent": user_agent,
             "user_message": message,
             "sql": resp.sql or "",
+            "source": resp.source,
+            "rows_count": len(resp.rows),
             "answer": resp.answer,
             "answer_length": len(resp.answer),
             "duration_ms": duration_ms,
@@ -149,7 +208,7 @@ async def chat(request: Request):
         },
     )
 
-    return JSONResponse({"answer": resp.answer})
+    return JSONResponse({"answer": resp.answer, "session_id": session_short})
 
 
 @app.post("/reset")
@@ -158,9 +217,11 @@ async def reset(request: Request):
     if uid:
         async with _store_lock:
             _store.pop(uid, None)
-        request.session.pop("uid", None)
-        app_logger.info("Session reset: %s", uid[:8])
-    return JSONResponse({"ok": True})
+        app_logger.info("Session reset: %s", _session_public_id(uid))
+    new_uid = str(uuid.uuid4())
+    request.session["uid"] = new_uid
+    await _get_or_create_session(new_uid)
+    return JSONResponse({"ok": True, "session_id": _session_public_id(new_uid)})
 
 
 @app.get("/health")

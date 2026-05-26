@@ -403,9 +403,20 @@
   let waiting = false;
   let recognizing = false;
   let recognition = null;
+  let hasUserActivity = false;
 
-  // Show a short session ID so users know they're isolated
-  sessionEl.textContent = 'Session: ' + Math.random().toString(36).slice(2, 8).toUpperCase();
+  async function loadSession() {
+    try {
+      const res = await fetch('/session');
+      const data = await res.json().catch(() => ({}));
+      sessionEl.textContent = data.session_id ? `Session: ${data.session_id}` : 'Session: --';
+      restoreHistory(data.history || []);
+    } catch {
+      sessionEl.textContent = 'Session: --';
+    }
+  }
+
+  loadSession();
 
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRecognition) {
@@ -536,6 +547,21 @@
     return bubble;
   }
 
+  function restoreHistory(history) {
+    if (hasUserActivity) return;
+    msgsEl.querySelectorAll('.msg-row').forEach(el => el.remove());
+    if (!Array.isArray(history) || history.length === 0) {
+      welcomeEl.style.display = '';
+      return;
+    }
+    history.forEach(item => {
+      if (item && (item.role === 'user' || item.role === 'bot')) {
+        addMessage(item.role, item.text || '');
+      }
+    });
+    msgsEl.scrollTo({ top: msgsEl.scrollHeight });
+  }
+
   function showTyping() {
     const row = document.createElement('div');
     row.className = 'msg-row bot';
@@ -567,6 +593,7 @@
     const text = inputEl.value.trim();
     if (!text || waiting) return;
 
+    hasUserActivity = true;
     if (recognizing && recognition) recognition.stop();
     waiting = true;
     sendBtn.disabled = true;
@@ -588,6 +615,7 @@
       if (!res.ok) {
         addMessage('bot', data.error || 'Something went wrong. Please try again.');
       } else {
+        if (data.session_id) sessionEl.textContent = `Session: ${data.session_id}`;
         addMessage('bot', data.answer ?? 'Something went wrong. Please try again.');
       }
     } catch {
@@ -602,13 +630,15 @@
   }
 
   async function newChat() {
-    await fetch('/reset', { method: 'POST' });
+    const res = await fetch('/reset', { method: 'POST' });
+    const data = await res.json().catch(() => ({}));
     msgsEl.querySelectorAll('.msg-row').forEach(el => el.remove());
     welcomeEl.style.display = '';
     inputEl.value = '';
     inputEl.style.height = 'auto';
+    hasUserActivity = false;
     sendBtn.disabled = true;
-    sessionEl.textContent = 'Session: ' + Math.random().toString(36).slice(2, 8).toUpperCase();
+    sessionEl.textContent = data.session_id ? `Session: ${data.session_id}` : 'Session: --';
     inputEl.focus();
   }
 </script>
